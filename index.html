@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca das Competências</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <div class="start-content">
+                <h1 class="game-title">Sinuca das Competências</h1>
+                <p class="game-description">Escolha uma competência e teste seus conhecimentos enquanto joga!</p>
+                <div class="skills-grid">
+                    <button class="skill-btn" data-skill="programming">
+                        <div class="skill-icon">💻</div>
+                        <span>Programação</span>
+                    </button>
+                    <button class="skill-btn" data-skill="leadership">
+                        <div class="skill-icon">👑</div>
+                        <span>Liderança</span>
+                    </button>
+                    <button class="skill-btn" data-skill="communication">
+                        <div class="skill-icon">💬</div>
+                        <span>Comunicação</span>
+                    </button>
+                    <button class="skill-btn" data-skill="marketing">
+                        <div class="skill-icon">📈</div>
+                        <span>Marketing</span>
+                    </button>
+                    <button class="skill-btn" data-skill="sales">
+                        <div class="skill-icon">💰</div>
+                        <span>Vendas</span>
+                    </button>
+                    <button class="skill-btn" data-skill="design">
+                        <div class="skill-icon">🎨</div>
+                        <span>Design</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="timer-container">
+                        <div class="timer-label">Tempo</div>
+                        <div id="timer" class="timer">3:00</div>
+                    </div>
+                    <div class="score-container">
+                        <div class="score-label">Pontos</div>
+                        <div id="score" class="score">0</div>
+                    </div>
+                    <div class="skill-display">
+                        <div class="skill-label">Competência</div>
+                        <div id="currentSkill" class="current-skill">Programação</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div class="table-container">
+                    <canvas id="gameCanvas" width="1000" height="700"></canvas>
+                    <div class="controls-hint">
+                        <div class="control-line">🎯 A bola branca se desloca até atingir a bola escolhida</div>
+                        <div class="control-line">🎮 Use A/D ou ←/→ para mover | ESPAÇO para disparar</div>
+                        <div class="control-line">✅ Acerte a pergunta: bola vai para caçapa | ❌ Erre: bola permanece</div>
+                    </div>
+                </div>
+
+                <div class="quiz-panel" id="quizPanel">
+                    <div class="quiz-header">
+                        <h3>Pergunta</h3>
+                        <div class="quiz-timer" id="quizTimer">15</div>
+                    </div>
+                    <div class="quiz-question" id="quizQuestion">
+                        Posicione a bola branca e pressione ESPAÇO para mirar no alvo!
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        <button class="quiz-option" data-option="0">A) Opção 1</button>
+                        <button class="quiz-option" data-option="1">B) Opção 2</button>
+                        <button class="quiz-option" data-option="2">C) Opção 3</button>
+                        <button class="quiz-option" data-option="3">D) Opção 4</button>
+                    </div>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="game-over-content">
+                <h1 class="game-over-title">Fim de Jogo!</h1>
+                <div class="final-score">
+                    <div class="final-score-label">Pontuação Final</div>
+                    <div id="finalScore" class="final-score-value">0</div>
+                </div>
+                <div class="game-over-stats">
+                    <div class="stat">
+                        <div class="stat-label">Competência</div>
+                        <div id="finalSkill" class="stat-value">Programação</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Acertos</div>
+                        <div id="correctAnswers" class="stat-value">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Total</div>
+                        <div id="totalAnswers" class="stat-value">0</div>
+                    </div>
+                </div>
+                <button id="playAgainBtn" class="btn btn--primary btn--lg">Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
